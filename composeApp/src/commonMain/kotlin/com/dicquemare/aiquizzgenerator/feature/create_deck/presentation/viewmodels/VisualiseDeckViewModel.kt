@@ -24,7 +24,7 @@ class VisualiseDeckViewModel(
     }
 
 
-    fun loadDeckById(deckId: String) {
+    fun loadDeckById(deckId: Long) {
         viewModelScope.launch(Dispatchers.IO) {
             getDeckById.invoke(deckId, onSuccess = { deck ->
                 updateState { copy(deck = deck) }

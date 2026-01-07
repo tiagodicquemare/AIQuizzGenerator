@@ -62,7 +62,9 @@ fun HomeView(navController: NavController? = null, homeViewModel: HomeViewModel 
                                 color = MaterialTheme.colorScheme.secondary,
                                 shape = RoundedCornerShape(16.dp)
                             ).clickable {
-                                navController?.navigate(NavigationRoutes.DeckDetailsViewRoute(deck.id))
+                                deck.id?.let {
+                                    navController?.navigate(NavigationRoutes.DeckDetailsViewRoute(deck.id))
+                                }
                             }, contentAlignment = Alignment.Center
                     ) {
                         Text(

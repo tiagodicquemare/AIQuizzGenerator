@@ -1,11 +1,14 @@
 CREATE TABLE DeckEntity (
-    id TEXT PRIMARY KEY,
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
     title TEXT NOT NULL
 );
 
 insertDeck:
-INSERT INTO DeckEntity (id, title)
-VALUES (?, ?);
+INSERT INTO DeckEntity (title)
+VALUES ( ?);
+
+lastInsertedId:
+SELECT last_insert_rowid();
 
 deleteDeck:
 DELETE FROM DeckEntity

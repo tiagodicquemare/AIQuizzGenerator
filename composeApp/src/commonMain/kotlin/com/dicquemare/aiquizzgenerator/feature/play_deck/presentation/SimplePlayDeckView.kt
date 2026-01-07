@@ -32,7 +32,7 @@ import org.koin.compose.koinInject
 fun SimplePlayDeckView(
     navController: NavController? = null,
     viewModel: SimplePlayDeckViewModel = koinInject(),
-    deckId: String
+    deckId: Long
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val percentageScreenWidthCard = 0.8f

@@ -3,7 +3,6 @@ package com.dicquemare.aiquizzgenerator.feature.home.data.repositories
 import com.dicquemare.aiquizzgenerator.AppDatabase
 import com.dicquemare.aiquizzgenerator.core.ext.enumValueOrNull
 import com.dicquemare.aiquizzgenerator.feature.create_deck.domain.models.CardType
-import com.dicquemare.aiquizzgenerator.feature.home.data.converters.toEntity
 import com.dicquemare.aiquizzgenerator.feature.home.domain.models.CardDifficulty
 import com.dicquemare.aiquizzgenerator.feature.home.domain.models.CardTheme
 import com.dicquemare.aiquizzgenerator.feature.home.domain.models.Deck
@@ -12,23 +11,24 @@ import com.dicquemare.aiquizzgenerator.feature.home.domain.repositories.HomeRepo
 import kotlinx.serialization.json.Json
 
 sealed class HomeRepositoryError : Throwable() {
-    data class NoDeckFoundWithId(val deckId: String) : HomeRepositoryError()
+    data class NoDeckFoundWithId(val deckId: Long) : HomeRepositoryError()
 }
 
 class HomeRepositoryImpl(private val database: AppDatabase) : HomeRepository {
-    override suspend fun saveDeck(deck: Deck) {
-        database.deckTableQueries.insertDeck(id = deck.id, title = deck.title)
+    override suspend fun saveDeck(deck: Deck): Deck {
+        database.deckTableQueries.insertDeck( title = deck.title)
+        val deckId = database.deckTableQueries.lastInsertedId().executeAsOne()
         deck.cards.forEach { card ->
             database.quizCardTableQueries.insertCard(
-                id = card.id,
-                deckId = deck.id,
+                deckId = deckId,
                 difficulty = card.options.difficulty.name,
                 theme = card.options.theme.name,
                 type = if (card is MultipleChoiceCard) CardType.MULTIPLE_CHOICE.name else "UNKNOWN",
             )
+            val cardId = database.quizCardTableQueries.lastInsertedId().executeAsOne()
             if (card is MultipleChoiceCard) {
                 database.multipleChoiceCardTableQueries.insertCard(
-                    id = card.id,
+                    id = cardId,
                     question = card.question,
                     choices = Json.encodeToString(card.choices),
                     correctAnswerIndex = card.correctAnswerIndex.toLong(),
@@ -38,12 +38,13 @@ class HomeRepositoryImpl(private val database: AppDatabase) : HomeRepository {
                 )
             }
         }
+        return getDeckById(deckId)
     }
 
-    override suspend fun deleteDeckById(deckId: String) {
-        val deck = getDeckById(deckId) ?: return
+    override suspend fun deleteDeckById(deckId: Long) {
+        val deck = getDeckById(deckId)
         deck.cards.forEach { card ->
-            database.quizCardTableQueries.deleteCardById(card.id)
+            card.id?.let(database.quizCardTableQueries::deleteCardById)
         }
         database.deckTableQueries.deleteDeck(deckId)
     }
@@ -59,7 +60,7 @@ class HomeRepositoryImpl(private val database: AppDatabase) : HomeRepository {
                         when (row.quizCardType) {
                             CardType.MULTIPLE_CHOICE.name -> row.multipleChoiceQuestion?.let {
                                 MultipleChoiceCard(
-                                    id = row.quizCardId ?: "",
+                                    id = row.quizCardId,
                                     difficulty = enumValueOrNull<CardDifficulty>(row.quizCardDifficulty)
                                         ?: CardDifficulty.MEDIUM,
                                     theme = enumValueOrNull<CardTheme>(row.quizCardTheme)
@@ -83,7 +84,7 @@ class HomeRepositoryImpl(private val database: AppDatabase) : HomeRepository {
             }
     }
 
-    override suspend fun getDeckById(deckId: String): Deck {
+    override suspend fun getDeckById(deckId: Long): Deck {
         val rows = database.deckTableQueries.selectDeckById(deckId).executeAsList()
 
         if (rows.isEmpty()) {
@@ -96,7 +97,7 @@ class HomeRepositoryImpl(private val database: AppDatabase) : HomeRepository {
                 when (row.quizCardType) {
                     CardType.MULTIPLE_CHOICE.name -> row.multipleChoiceQuestion?.let {
                         MultipleChoiceCard(
-                            id = row.quizCardId ?: "",
+                            id = row.quizCardId,
                             difficulty = enumValueOrNull<CardDifficulty>(row.quizCardDifficulty)
                                 ?: CardDifficulty.MEDIUM,
                             theme = enumValueOrNull<CardTheme>(row.quizCardTheme)

@@ -11,7 +11,6 @@ data class DeckDto(
 ) {
     fun toModel(): Deck {
         return Deck(
-            id = id ?: "",
             title = title ?: "",
             cards = cards.map { it.toModel() }
         )

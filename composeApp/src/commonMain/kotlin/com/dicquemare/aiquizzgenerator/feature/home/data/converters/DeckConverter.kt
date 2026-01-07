@@ -13,7 +13,7 @@ import kotlinx.serialization.json.Json
 
 fun DeckEntity.toEntity(quizCards: List<QuizCard>): Deck {
     return Deck(
-        id = this.id.toString(),
+        id = this.id,
         title = this.title,
         cards = quizCards
     )

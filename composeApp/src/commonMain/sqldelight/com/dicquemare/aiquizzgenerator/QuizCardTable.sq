@@ -1,6 +1,6 @@
 CREATE TABLE QuizCardEntity (
-    id TEXT PRIMARY KEY,
-    deckId TEXT NOT NULL REFERENCES DeckEntity(id) ON DELETE CASCADE,
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    deckId INTEGER NOT NULL REFERENCES DeckEntity(id) ON DELETE CASCADE,
     type TEXT NOT NULL,
     difficulty TEXT NOT NULL,
     theme TEXT NOT NULL,
@@ -8,8 +8,11 @@ CREATE TABLE QuizCardEntity (
 );
 
 insertCard:
-INSERT INTO QuizCardEntity (id, deckId, type, difficulty, theme)
-VALUES (?, ?, ?,?, ?);
+INSERT INTO QuizCardEntity (deckId, type, difficulty, theme)
+VALUES ( ?, ?,?, ?);
+
+lastInsertedId:
+SELECT last_insert_rowid();
 
 selectAllCardsByDeckId:
 SELECT * FROM QuizCardEntity WHERE deckId = ?;

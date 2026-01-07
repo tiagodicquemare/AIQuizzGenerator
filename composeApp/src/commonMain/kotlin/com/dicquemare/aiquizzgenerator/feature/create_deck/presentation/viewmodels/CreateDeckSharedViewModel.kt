@@ -27,7 +27,7 @@ class CreateDeckSharedViewModel(
 ) : BaseViewModel<CreateDeckSharedViewModelState>(CreateDeckSharedViewModelState()) {
 
     sealed class CreateDeckSharedUIEvent : UIEvent() {
-        data class NavigateToVisualiseDeckCreation(val deckId: String) : UIEvent()
+        data class NavigateToVisualiseDeckCreation(val deckId: Long?) : UIEvent()
         object ErrorInGeneratingDeck : UIEvent()
     }
 

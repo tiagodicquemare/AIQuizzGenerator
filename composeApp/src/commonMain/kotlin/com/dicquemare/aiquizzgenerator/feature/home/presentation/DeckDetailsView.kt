@@ -46,7 +46,7 @@ import org.koin.compose.koinInject
 fun DeckDetailsView(
     navController: NavController? = null,
     viewModel: DeckDetailsViewModel = koinInject(),
-    deckId: String
+    deckId: Long
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
@@ -84,7 +84,7 @@ fun DeckDetailsView(
             ) {
                 Text(
                     uiState.deck?.title ?: "No deck found",
-                    style = MaterialTheme.typography.headlineLarge,
+                    style = MaterialTheme.typography.headlineSmall,
                     modifier = Modifier.align(Alignment.Center).padding(horizontal = 40.dp)
                 )
             }
@@ -132,5 +132,5 @@ fun DeckDetailsView(
 @Preview
 @Composable
 fun PreviewDeckDetailsView() {
-    DeckDetailsView(deckId = "1")
+    DeckDetailsView(deckId = 1)
 }

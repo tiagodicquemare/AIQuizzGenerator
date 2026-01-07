@@ -15,9 +15,9 @@ sealed class NavigationRoutes() {
     @Serializable
     data object DeckCreationLoadingViewRoute : NavigationRoutes()
     @Serializable
-    data class VisualiseDeckCreationViewRoute(val deckId: String) : NavigationRoutes()
+    data class VisualiseDeckCreationViewRoute(val deckId: Long) : NavigationRoutes()
     @Serializable
-    data class DeckDetailsViewRoute(val deckId: String) : NavigationRoutes()
+    data class DeckDetailsViewRoute(val deckId: Long) : NavigationRoutes()
     @Serializable
-    data class SimplePlayDeckViewRoute(val deckId: String) : NavigationRoutes()
+    data class SimplePlayDeckViewRoute(val deckId: Long) : NavigationRoutes()
 }

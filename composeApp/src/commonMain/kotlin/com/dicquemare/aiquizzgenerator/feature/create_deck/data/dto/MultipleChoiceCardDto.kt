@@ -1,7 +1,6 @@
 package com.dicquemare.aiquizzgenerator.feature.create_deck.data.dto
 
 import com.dicquemare.aiquizzgenerator.core.ext.enumValueOrNull
-import com.dicquemare.aiquizzgenerator.feature.create_deck.data.converters.toEntity
 import com.dicquemare.aiquizzgenerator.feature.home.domain.models.CardDifficulty
 import com.dicquemare.aiquizzgenerator.feature.home.domain.models.CardTheme
 import com.dicquemare.aiquizzgenerator.feature.home.domain.models.MultipleChoiceCard
@@ -19,7 +18,6 @@ data class MultipleChoiceCardDto(
 ) {
     fun toModel(): MultipleChoiceCard {
         return MultipleChoiceCard(
-            id = id ?: "",
             question = question ?: "",
             choices = choices,
             correctAnswerIndex = correctAnswerIndex ?: 0,

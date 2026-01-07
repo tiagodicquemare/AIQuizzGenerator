@@ -1,5 +1,5 @@
 CREATE TABLE MultipleChoiceCardEntity (
-    id TEXT PRIMARY KEY REFERENCES QuizCardEntity(id) ON DELETE CASCADE,
+    id INTEGER PRIMARY KEY REFERENCES QuizCardEntity(id) ON DELETE CASCADE,
     question TEXT NOT NULL,
     choices TEXT NOT NULL,
     correctAnswerIndex INTEGER NOT NULL,

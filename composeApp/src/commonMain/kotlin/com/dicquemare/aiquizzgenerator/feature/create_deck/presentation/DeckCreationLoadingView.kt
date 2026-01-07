@@ -31,8 +31,17 @@ fun DeckCreationLoadingView(
         sharedViewModel.uiEvent.collect() { event ->
             when (event) {
                 is CreateDeckSharedViewModel.CreateDeckSharedUIEvent.NavigateToVisualiseDeckCreation -> {
-                    navController?.navigate(NavigationRoutes.VisualiseDeckCreationViewRoute(event.deckId))
+                    event.deckId?.let { deckId ->
+                        navController?.navigate(
+                            NavigationRoutes.VisualiseDeckCreationViewRoute(
+                                deckId
+                            )
+                        )
+                    } ?: run {
+                        navController?.navigate(NavigationRoutes.HomeViewRoute)
+                    }
                 }
+
                 is CreateDeckSharedViewModel.CreateDeckSharedUIEvent.ErrorInGeneratingDeck -> {
                     ToastManager.showDefaultToast("Erreur lors de la génération du deck")
                     delay(1000)

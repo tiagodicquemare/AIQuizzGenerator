@@ -23,6 +23,7 @@ import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.dicquemare.aiquizzgenerator.core.utils.QuizCardUtils
 import com.dicquemare.aiquizzgenerator.core.utils.getScreenWidth
 import com.dicquemare.aiquizzgenerator.feature.home.domain.models.MultipleChoiceCard
@@ -46,7 +47,7 @@ fun MultipleChoiceCardItem(card: MultipleChoiceCard, percentageScreenWidth: Floa
         ) {
             Text(
                 text = card.question,
-                style = MaterialTheme.typography.titleLarge,
+                style = MaterialTheme.typography.titleLarge.copy(fontSize = 14.sp),
                 fontWeight = FontWeight.Bold,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.padding(bottom = 8.dp).padding(horizontal = 12.dp)
@@ -59,7 +60,7 @@ fun MultipleChoiceCardItem(card: MultipleChoiceCard, percentageScreenWidth: Floa
                 card.choices.forEach { answer ->
                     Text(
                         text = answer,
-                        style = MaterialTheme.typography.bodyLarge,
+                        style = MaterialTheme.typography.bodyLarge.copy(fontSize = 11.sp),
                         modifier = Modifier
                             .fillMaxWidth()
                             .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.1f))

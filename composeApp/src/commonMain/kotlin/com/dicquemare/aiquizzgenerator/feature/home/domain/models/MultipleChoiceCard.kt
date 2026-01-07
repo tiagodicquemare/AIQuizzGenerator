@@ -1,7 +1,7 @@
 package com.dicquemare.aiquizzgenerator.feature.home.domain.models
 
 data class MultipleChoiceCard(
-    override val id: String,
+    override val id: Long? = null,
     val question: String,
     val choices: List<String>,
     val correctAnswerIndex: Int,

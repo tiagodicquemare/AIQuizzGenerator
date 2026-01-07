@@ -19,7 +19,7 @@ data class SimplePlayDeckViewModelState(
 class SimplePlayDeckViewModel(private val getDeckById: GetDeckById) :
     BaseViewModel<SimplePlayDeckViewModelState>(SimplePlayDeckViewModelState()) {
     private val cardsAlreadyDrawed = mutableListOf<QuizCard>()
-    fun loadDeckById(deckId: String) {
+    fun loadDeckById(deckId: Long) {
         viewModelScope.launch(Dispatchers.IO) {
             getDeckById.invoke(deckId, onSuccess = { deck ->
                 updateState { copy(deck = deck, cardCountLeft = deck.cardsCount()) }

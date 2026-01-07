@@ -12,7 +12,7 @@ class CreateDeckWithLLM(
     BaseUseCase<Unit, Deck>() {
     override suspend fun execute(params: Unit): Deck {
         val deck = createDeckRepository.createDeckWithLLM()
-        homeRepository.saveDeck(deck)
-        return deck
+        val updatedDeck = homeRepository.saveDeck(deck)
+        return updatedDeck
     }
 }
